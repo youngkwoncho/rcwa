@@ -1,0 +1,10 @@
+Jacobian: 208 propagating-order data points x 7 parameters in 2.7 s
+RMS noise-normalised sensitivity per nm:
+   gate CD  L_g                       190.03
+   outer spacer  W_sp                 847.08
+   inner spacer depth  d_IS           121.76
+   Si sheet  T_Si                     333.01
+   SiGe layer  T_SiGe                 291.33
+   gate height  H_g                   119.21
+   S/D recess into sub-fin  D_rec       5.30
+saved figures/ex3_sxr_orders.png, figures/ex3_sxr_jacobian.npz

@@ -1,0 +1,28 @@
+1) Uniform absorbing slab (n = 2 + 0.5i, d = 20 nm, lambda = 400 nm, theta = 30 deg)
+   TE: Airy 0.186453   reference 0.186453   rcwa.Solver 0.186453
+   TM: Airy 0.109456   reference 0.109456   rcwa.Solver 0.109456
+2) Energy conservation, lossless grating (all eps real), N = 41
+   lambda  250.0 nm TE: R + T = 1.0000000000
+   lambda  250.0 nm TM: R + T = 1.0000000000
+   lambda  600.0 nm TE: R + T = 1.0000000000
+   lambda  600.0 nm TM: R + T = 1.0000000000
+   lambda   13.5 nm TE: R + T = 1.0000000000
+   lambda   13.5 nm TM: R + T = 1.0000000000
+3) GAA target: reference RCWA vs rcwa.Solver
+   (TE: both use Laurent's rule -> identical.  TM: reference uses Li's inverse rule,
+    rcwa.Solver uses Laurent's rule and converges slowly towards the same value.)
+   300.0 nm TE  R0 reference / library   N=41: 0.72469 / 0.72469   N=81: 0.72469 / 0.72469   N=161: 0.72469 / 0.72469
+   300.0 nm TM  R0 reference / library   N=41: 0.08395 / 0.06858   N=81: 0.08398 / 0.07566   N=161: 0.08397 / 0.07969
+   600.0 nm TE  R0 reference / library   N=41: 0.47815 / 0.47815   N=81: 0.47815 / 0.47815   N=161: 0.47815 / 0.47815
+   600.0 nm TM  R0 reference / library   N=41: 0.33719 / 0.33177   N=81: 0.33718 / 0.33448   N=161: 0.33717 / 0.33584
+   SXR 13.5 nm TE N=41: orders m = [-6, -5, -4, -3, -2, -1, 0], max relative difference 1.93e-05
+   SXR 13.5 nm TE N=81: orders m = [-6, -5, -4, -3, -2, -1, 0], max relative difference 1.93e-05
+   SXR 13.5 nm TM N=41: orders m = [-6, -5, -4, -3, -2, -1, 0], max relative difference 1.36e-02
+   SXR 13.5 nm TM N=81: orders m = [-6, -5, -4, -3, -2, -1, 0], max relative difference 7.14e-03
+4) Convergence of R0 with N (reference RCWA)
+   250 nm TE: R0(N) = 0.70289 0.70289 0.70288 0.70288 0.70288 0.70288 0.70288 0.70288
+   250 nm TM: R0(N) = 0.03757 0.03866 0.03769 0.03804 0.03789 0.03791 0.03790 0.03787
+   600 nm TE: R0(N) = 0.47814 0.47815 0.47815 0.47815 0.47815 0.47815 0.47815 0.47815
+   600 nm TM: R0(N) = 0.33743 0.33727 0.33720 0.33719 0.33718 0.33718 0.33717 0.33717
+   13.5 nm TE order -3: 9.268e-07 9.539e-07 9.524e-07 9.523e-07 9.523e-07 9.522e-07 9.522e-07 9.522e-07
+saved figures/ex1_structure_convergence.png

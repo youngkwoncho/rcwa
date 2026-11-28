@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAA RCWA Examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#eceef1; --panel:#ffffff; --ink:#1a2030; --ink2:#586273; --line:#d6dbe2; --soft:#f5f6f8;
+  --accent:#e2a900; --accent-ink:#8a6200; --ok:#2f8a4c; --warn:#b5541c;
+  --f-body:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101318; --panel:#171b21; --ink:#e6e9ee; --ink2:#9aa3b1; --line:#2b323c; --soft:#1d2229;
+  --accent:#f0bf3c; --accent-ink:#f0bf3c; --ok:#5cc07a; --warn:#f08a50; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101318; --panel:#171b21; --ink:#e6e9ee; --ink2:#9aa3b1; --line:#2b323c; --soft:#1d2229;
+  --accent:#f0bf3c; --accent-ink:#f0bf3c; --ok:#5cc07a; --warn:#f08a50; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.25;text-wrap:balance}
+.lede{margin:0;color:var(--ink2);max-width:75ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px}
+nav.toc a:hover{border-color:var(--ink2)}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{margin:0;font-size:21px;line-height:1.35}
+h2 .num{font-family:var(--f-mono);font-size:14px;color:var(--accent-ink);margin-right:8px}
+h3{margin:6px 0 0;font-size:16px}
+p{margin:0;max-width:78ch}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:4px}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:12.5px;color:var(--ink2);font-weight:600}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ok);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft)}
+.kpi b{display:block;font-size:20px;font-family:var(--f-mono)}
+.kpi span{font-size:13px;color:var(--ink2)}
+.note{border-left:3px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14.5px}
+.warn{border-left-color:var(--warn)}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--ink2)}
+.eq{overflow-x:auto;padding:2px 0}
+.steps{counter-reset:s;list-style:none;padding:0;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1a2030;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+svg text{font-family:var(--f-body)}
+.svgbox{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px}
+.svgbox svg{width:100%;height:auto;display:block}
+.lbl{fill:var(--ink);font-size:11.5px}
+.lbl2{fill:var(--ink2);font-size:10.5px}
+.ldr{stroke:var(--ink2);stroke-width:.8;fill:none}
+.dim{stroke:var(--ink);stroke-width:1;fill:none}
+pre{margin:0;font-family:var(--f-mono);font-size:12.5px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;overflow-x:auto;line-height:1.5}
+.fine{font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">rcwa / examples / gaa · method note</div>
+  <h1>RCWA examples for a GAA nanosheet structure: what was computed, how, and how far it can be trusted</h1>
+  <p class="lede">The cross-section of a GAA device right after inner-spacer formation is modelled as a 1D periodic grating, and its optical OCD (220–800 nm) and soft X-ray scatterometry (13.5 nm) signals are computed with RCWA. Fisher information is used to compare how well the two techniques determine seven structural parameters. This document covers the structure, the equations, the calculation steps, the results, and the review that checked the work for errors.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1">1 Summary</a><a href="#s2">2 Structure</a><a href="#s3">3 Measurement</a><a href="#s4">4 Equations</a>
+    <a href="#s5">5 Worked example</a><a href="#s6">6 Validation</a><a href="#s7">7 Results</a><a href="#s8">8 Review</a>
+    <a href="#s9">9 Package fixes</a><a href="#s10">10 Limitations</a><a href="#s11">11 Running</a>
+  </nav>
+</header>
+
+<section class="card" id="s1">
+  <h2><span class="num">01</span>Summary</h2>
+  <div class="kpis">
+    <div class="kpi"><b>5 + 1</b><span>example scripts (ex0–ex4) + review script</span></div>
+    <div class="kpi"><b>19 / 19</b><span>independent review checks passed</span></div>
+    <div class="kpi"><b>0.71 → 0.05</b><span>d<sub>IS</sub>–D<sub>rec</sub> correlation: OCD → SXR</span></div>
+    <div class="kpi"><b>26.8 → 3.3 pm</b><span>D<sub>rec</sub> 1σ bound: OCD → OCD+SXR</span></div>
+  </div>
+  <ul>
+    <li><b>What:</b> the cross-section at the GAA process step where the SiGe lateral recess (= inner-spacer depth \(d_{IS}\)) is measured.</li>
+    <li><b>How:</b> the channel-direction cross-section is split into a lamellar grating (each layer piecewise constant in x) and solved with RCWA (Fourier modal method) and S-matrices. TM uses Li's inverse rule.</li>
+    <li><b>Trust:</b> the reference solver is checked against the analytic Airy result, energy conservation, the long-wavelength effective-medium limit, symmetry / translation / layer-splitting invariance, and the repository's <code>rcwa.Solver</code>.</li>
+    <li><b>Conclusion:</b> OCD measures only the zero order, so \(d_{IS}\) is strongly correlated with the S/D recess depth \(D_{rec}\) (0.71). SXR resolves the 5 nm lateral structure through its high diffraction orders and breaks this correlation. Conversely, SXR is weak on \(D_{rec}\) because the Si–air contrast is small, and OCD covers that.</li>
+  </ul>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="num">02</span>Target structure: GAA right after inner-spacer formation</h2>
+  <p>In the nanosheet flow, the Si/SiGe stack in the S/D regions has been cut to the bottom, only the exposed SiGe ends have been etched sideways (lateral recess), and the notches have been filled with SiN. S/D epitaxy has not been grown yet, so the S/D regions are empty cavities. At this step \(d_{IS}\) is a buried feature that cannot be seen from the top, which makes it hard to measure.</p>
+  <div class="grid2">
+    <div class="svgbox">
+      <svg viewBox="0 0 580 480" role="img" aria-label="GAA unit-cell cross-section with dimensions">
+        <!-- scale 4 px / nm, cell x 40..232, z top 40 -->
+        <g stroke="#333" stroke-width=".6">
+          <rect x="80" y="40" width="24" height="160" fill="#5aa36e"/>
+          <rect x="104" y="40" width="64" height="160" fill="#c8826a"/>
+          <rect x="168" y="40" width="24" height="160" fill="#5aa36e"/>
+          <rect x="80" y="200" width="112" height="20" fill="#9fb4cc"/>
+          <rect x="80" y="220" width="20" height="40" fill="#5aa36e"/><rect x="100" y="220" width="72" height="40" fill="#e2b35e"/><rect x="172" y="220" width="20" height="40" fill="#5aa36e"/>
+          <rect x="80" y="260" width="112" height="20" fill="#9fb4cc"/>
+          <rect x="80" y="280" width="20" height="40" fill="#5aa36e"/><rect x="100" y="280" width="72" height="40" fill="#e2b35e"/><rect x="172" y="280" width="20" height="40" fill="#5aa36e"/>
+          <rect x="80" y="320" width="112" height="20" fill="#9fb4cc"/>
+          <rect x="80" y="340" width="20" height="40" fill="#5aa36e"/><rect x="100" y="340" width="72" height="40" fill="#e2b35e"/><rect x="172" y="340" width="20" height="40" fill="#5aa36e"/>
+          <rect x="80" y="380" width="112" height="40" fill="#9fb4cc"/>
+          <rect x="40" y="420" width="192" height="40" fill="#9fb4cc"/>
+        </g>
+        <rect x="40" y="40" width="192" height="420" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width=".8" style="color:var(--ink2)"/>
+        <!-- CPP dimension -->
+        <path class="dim" d="M40 22 H232 M40 16 V28 M232 16 V28"/>
+        <text class="lbl" x="136" y="14" text-anchor="middle">CPP Λ = 48 nm (unit cell, periodic boundaries)</text>
+        <!-- Lg dimension -->
+        <path class="dim" d="M104 50 H168"/><text class="lbl2" x="136" y="64" text-anchor="middle">L_g</text>
+        <!-- cavity labels -->
+        <text class="lbl2" x="60" y="300" text-anchor="middle" transform="rotate(-90 60 300)">S/D cavity (air)</text>
+        <text class="lbl2" x="212" y="300" text-anchor="middle" transform="rotate(-90 212 300)">S/D cavity (air)</text>
+        <!-- leaders -->
+        <g class="ldr">
+          <path d="M150 110 L250 92"/><path d="M186 160 L250 140"/><path d="M186 210 L250 196"/>
+          <path d="M140 240 L250 238"/><path d="M182 300 L250 286"/><path d="M186 400 L250 352"/>
+          <path d="M210 440 L250 414"/><path d="M136 200 L250 168"/>
+        </g>
+        <text class="lbl" x="254" y="96">dummy poly-Si gate · L_g = 16, H_g = 40</text>
+        <text class="lbl" x="254" y="144">outer spacer SiN · W_sp = 6</text>
+        <text class="lbl" x="254" y="172">gate footprint W_f = L_g + 2W_sp = 28</text>
+        <text class="lbl" x="254" y="200">Si channel sheet × 3 · T_Si = 5</text>
+        <text class="lbl" x="254" y="242">SiGe sacrificial × 3 · T_SiGe = 10 (30 % Ge)</text>
+        <text class="lbl" x="254" y="290">inner spacer SiN · depth d_IS = 5</text>
+        <text class="lbl" x="254" y="356">sub-fin recess · D_rec = 10</text>
+        <text class="lbl" x="254" y="418">Si substrate (semi-infinite)</text>
+        <text class="lbl2" x="254" y="462">units: nm · same scale in x and z</text>
+      </svg>
+    </div>
+    <div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Parameter</th><th>Symbol</th><th>Nominal</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Gate pitch</td><td>\(\Lambda\)</td><td class="n">48 nm</td><td>grating period (fixed)</td></tr>
+          <tr><td>Dummy-gate CD</td><td>\(L_g\)</td><td class="n">16 nm</td><td>estimated</td></tr>
+          <tr><td>Outer spacer</td><td>\(W_{sp}\)</td><td class="n">6 nm</td><td>estimated</td></tr>
+          <tr><td><b>Inner-spacer depth</b></td><td>\(d_{IS}\)</td><td class="n">5 nm</td><td><b>key target</b></td></tr>
+          <tr><td>Si sheet thickness</td><td>\(T_{Si}\)</td><td class="n">5 nm</td><td>estimated</td></tr>
+          <tr><td>SiGe thickness</td><td>\(T_{SiGe}\)</td><td class="n">10 nm</td><td>estimated</td></tr>
+          <tr><td>Gate height</td><td>\(H_g\)</td><td class="n">40 nm</td><td>estimated</td></tr>
+          <tr><td>S/D recess depth</td><td>\(D_{rec}\)</td><td class="n">10 nm</td><td>estimated</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine" style="margin-top:8px">Layers (top → bottom): gate layer [air | SiN | poly | SiN | air] → (Si sheet [air | Si | air], SiGe layer [air | SiN | SiGe | SiN | air]) × 3 → sub-fin recess layer [air | Si | air] → Si substrate. These 8 layers are the RCWA input.</p>
+    </div>
+  </div>
+  <h3>Model assumptions (keep these in mind when reading the results)</h3>
+  <ul>
+    <li><b>2D cross-section model:</b> the sheet-width direction (y) is uniform. A real target is also periodic in y (nanosheet stack pitch, STI), so quantitative metrology needs a 2D-periodic model.</li>
+    <li><b>Simplified shapes:</b> all walls are vertical and all corners square. There is no dummy-gate oxide, gate hardmask or sidewall taper.</li>
+    <li><b>Self-aligned coupling:</b> the stack is cut at the outer face of the outer spacer, so changing \(L_g\) or \(W_{sp}\) also changes the width \(W_f\) of the Si sheets and SiGe layers. \(d_{IS}\) does not change \(W_f\).</li>
+    <li><b>Optical constants (220–800 nm):</b> from the repository database (refractiveindex.info). poly-Si is approximated by c-Si, SiGe by linear interpolation of the Si and Ge permittivities, and SiN by the Si₃N₄ dispersion formula (lossless).</li>
+    <li><b>Optical constants (13.5 nm):</b> computed from Henke atomic scattering factors (equation below). Si is close to its L edge (99.8 eV), so \(\delta_{Si}\) is sensitive to the photon energy.</li>
+  </ul>
+  <div class="eq">\[ n = 1-\delta+i\beta,\qquad \delta=\frac{r_e\lambda^2}{2\pi}\sum_a n_a f_{1,a},\qquad \beta=\frac{r_e\lambda^2}{2\pi}\sum_a n_a f_{2,a} \]</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Material (13.5 nm)</th><th>n</th><th>δ</th><th>β</th><th>Attenuation length λ/4πβ</th></tr></thead>
+    <tbody>
+      <tr><td>Si / poly-Si (2.33 g/cm³)</td><td class="n">0.99900 + 0.00183i</td><td class="n">1.00e-3</td><td class="n">1.83e-3</td><td class="n">588 nm</td></tr>
+      <tr><td>Si<sub>0.7</sub>Ge<sub>0.3</sub></td><td class="n">0.99758 + 0.01175i</td><td class="n">2.42e-3</td><td class="n">1.18e-2</td><td class="n">91 nm</td></tr>
+      <tr><td>SiN (Si₃N₄, 3.17 g/cm³)</td><td class="n">0.97524 + 0.00859i</td><td class="n">2.48e-2</td><td class="n">8.59e-3</td><td class="n">125 nm</td></tr>
+      <tr><td>SiO₂ (for validation, 2.20 g/cm³)</td><td class="n">0.97803 + 0.01077i</td><td class="n">2.20e-2</td><td class="n">1.08e-2</td><td class="n">100 nm</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="num">03</span>Measurement configurations: why the two techniques see different things</h2>
+  <p>Light reflected from a structure of period \(\Lambda\) leaves only in discrete directions (diffraction orders \(m\)).</p>
+  <div class="eq">\[ k_{x,m}=n_I\sin\theta+m\frac{\lambda}{\Lambda},\qquad |k_{x,m}|\lt n_I\ \ (\text{propagating}),\qquad \sin\theta_m=k_{x,m} \]</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>OCD (ex2)</th><th>SXR (ex3)</th></tr></thead>
+    <tbody>
+      <tr><td>Wavelength</td><td>220–800 nm, 4 nm steps (146 points)</td><td>13.5 nm (91.84 eV), single</td></tr>
+      <tr><td>\(\lambda/\Lambda\)</td><td class="n">4.6 – 16.7</td><td class="n">0.281</td></tr>
+      <tr><td>Propagating orders</td><td>\(m=0\) only (specular)</td><td>\(m=-6\dots0\) (7) at θ = 70°, 8 above 76°</td></tr>
+      <tr><td>Incidence angle (from normal)</td><td>65°</td><td>60–86°, 2° steps (14 angles)</td></tr>
+      <tr><td>Polarisation</td><td>s (TE), p (TM)</td><td>s, p</td></tr>
+      <tr><td>Data points</td><td>292 (\(R_0\))</td><td>208 (\(R_m\) of propagating orders)</td></tr>
+      <tr><td>Noise model (1σ)</td><td>\(\sqrt{(10^{-3}R)^2+(10^{-4})^2}\)</td><td>\(\sqrt{N_0R_m+b^2}/N_0\), \(N_0=10^9\), \(b=3\)</td></tr>
+      <tr><td>Number of harmonics \(N\)</td><td class="n">61</td><td class="n">41</td></tr>
+    </tbody>
+  </table></div>
+  <p>OCD measures only the zero-order reflection, so it sees an <b>effective medium</b> of the structure. In SXR the high orders \(|m|\) sample the spatial frequency \(|m|/\Lambda\) directly. For example \(m=-6\) is the 8 nm-period component, which makes it sensitive to the 5 nm inner spacer.</p>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="num">04</span>Method: RCWA equations</h2>
+  <p>Conventions: time dependence \(e^{-i\omega t}\), \(\varepsilon=(n+ik)^2\), \(z\) positive into the structure, lengths normalised by \(k_0=2\pi/\lambda\) (\(z'=k_0z\)). Orders \(m=-M\dots M\), number of harmonics \(N=2M+1\).</p>
+  <ol class="steps">
+    <li><b>Fourier coefficients of a layer (analytic, exact).</b> Each layer equals a constant \(\varepsilon_s\) on each interval \([x_{s,0},x_{s,1})\).
+      <div class="eq">\[ \hat\varepsilon_h=\sum_s\varepsilon_s\frac{e^{-i2\pi hx_{s,1}/\Lambda}-e^{-i2\pi hx_{s,0}/\Lambda}}{-i2\pi h},\qquad \hat\varepsilon_0=\sum_s\varepsilon_s\frac{x_{s,1}-x_{s,0}}{\Lambda} \]</div>
+      No sampling is involved, so the coefficients change smoothly when a dimension changes by 0.1 nm (important for derivatives).</li>
+    <li><b>Convolution (Toeplitz) matrices.</b> \([[\varepsilon]]_{mp}=\hat\varepsilon_{m-p}\), and \([[1/\varepsilon]]\) likewise. Order matrix \(K_x=\mathrm{diag}(k_{x,m})\).</li>
+    <li><b>Layer eigenmodes.</b> For TE (\(F=E_y\)), \(E_y\) is continuous across vertical boundaries, so Laurent's rule is exact. For TM (\(F=\tilde H_y\)), \(D_x=\varepsilon E_x\) is continuous, so \(E_x\) uses the inverse rule (Li).
+      <div class="eq">\[ \begin{gathered} \Omega^2_{TE}=[[\varepsilon]]-K_x^2,\qquad \Omega^2_{TM}=[[1/\varepsilon]]^{-1}\bigl(I-K_x[[\varepsilon]]^{-1}K_x\bigr) \\ \Omega^2W=WQ^2 \end{gathered} \]</div>
+      \(q_j=\sqrt{\lambda_j}\) takes the branch with \(\mathrm{Im}\,q>0\) (decaying), and \(\mathrm{Re}\,q>0\) for lossless propagating modes. For a homogeneous layer both reduce to \(\varepsilon-k_x^2\).</li>
+    <li><b>Fields inside a layer.</b> Tangential components \(\psi=[\mathbf F;\mathbf G]\) (TE: \(\mathbf G\propto\tilde H_x\), TM: \(\mathbf G=E_x\)):
+      <div class="eq">\[ \psi(z')=\begin{bmatrix}W&W\\V&-V\end{bmatrix}\begin{bmatrix}e^{iQz'}\mathbf c^+\\ e^{-iQ(z'-d')}\mathbf c^-\end{bmatrix},\quad V_{TE}=WQ,\quad V_{TM}=[[1/\varepsilon]]WQ \]</div>
+      Air and substrate have \(W=I\), \(V=\mathrm{diag}(k_z)\) (TE) or \(\mathrm{diag}(k_z/\varepsilon)\) (TM).</li>
+    <li><b>Interface S-matrix.</b> From the continuity of \(\mathbf F,\mathbf G\), solve for the outgoing waves \((\mathbf a^-,\mathbf b^+)\) in terms of the incoming waves \((\mathbf a^+,\mathbf b^-)\).
+      <div class="eq">\[ \begin{bmatrix}W_a&-W_b\\-V_a&-V_b\end{bmatrix}\begin{bmatrix}\mathbf a^-\\\mathbf b^+\end{bmatrix}=\begin{bmatrix}-W_a&W_b\\-V_a&-V_b\end{bmatrix}\begin{bmatrix}\mathbf a^+\\\mathbf b^-\end{bmatrix} \]</div></li>
+    <li><b>Propagation through a layer.</b> \(S_{11}=S_{22}=0\), \(S_{12}=S_{21}=P=\mathrm{diag}(e^{iq_jk_0d})\). Since \(|P|\le1\), this stays numerically stable even for thick layers.</li>
+    <li><b>Cascade with the Redheffer star product.</b>
+      <div class="eq">\[ S=S_{I|1}\star P_1\star S_{1|2}\star P_2\star\cdots\star P_L\star S_{L|\mathrm{sub}} \]</div>with, for \(S=S^A\star S^B\),<div class="eq">\[ \begin{aligned} S_{11}&amp;=A_{11}+A_{12}(I-B_{11}A_{22})^{-1}B_{11}A_{21} \\ S_{12}&amp;=A_{12}(I-B_{11}A_{22})^{-1}B_{12} \\ S_{21}&amp;=B_{21}(I-A_{22}B_{11})^{-1}A_{21} \\ S_{22}&amp;=B_{22}+B_{21}(I-A_{22}B_{11})^{-1}A_{22}B_{12} \end{aligned} \]</div></li>
+    <li><b>Diffraction efficiencies.</b> For incidence \(\boldsymbol\delta_0\), \(\mathbf r=S_{11}\boldsymbol\delta_0\):
+      <div class="eq">\[ R_m^{TE}=|r_m|^2\frac{\mathrm{Re}\,k_{z,m}}{\mathrm{Re}\,k_{z,0}},\qquad R_m^{TM}=|r_m|^2\frac{\mathrm{Re}(k_{z,m}/\varepsilon_I)}{\mathrm{Re}(k_{z,0}/\varepsilon_I)} \]</div></li>
+    <li><b>Sensitivity and Fisher information.</b> The Cramér–Rao bound follows from a central-difference Jacobian (\(h\) = 0.1 nm).
+      <div class="eq">\[ \begin{gathered} J_{ij}=\frac{y_i(\mathbf p+h\mathbf e_j)-y_i(\mathbf p-h\mathbf e_j)}{2h},\qquad F=J^{\mathsf T}\Sigma^{-1}J \\ \sigma_{p_j}=\sqrt{(F^{-1})_{jj}},\qquad \rho_{jk}=\frac{(F^{-1})_{jk}}{\sigma_{p_j}\sigma_{p_k}} \end{gathered} \]</div></li>
+  </ol>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="num">05</span>Worked example (<code>ex0_worked_steps.py</code>)</h2>
+  <p>Case: \(\lambda\) = 13.5 nm, \(\theta\) = 70°, TE, \(N\) = 11. \(N\) is kept small so the matrices can be printed. The full output is in <code>figures/ex0_output.txt</code>.</p>
+  <div class="grid2">
+    <div>
+      <h3>③ Orders and reflection angles</h3>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th>m</th><th>\(k_{x,m}\)</th><th>\(k_z\) (air)</th><th>Angle</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0</td><td class="n">+0.93969</td><td class="n">0.34202</td><td class="n">70.00°</td></tr>
+          <tr><td class="n">−1</td><td class="n">+0.65844</td><td class="n">0.75263</td><td class="n">41.18°</td></tr>
+          <tr><td class="n">−2</td><td class="n">+0.37719</td><td class="n">0.92613</td><td class="n">22.16°</td></tr>
+          <tr><td class="n">−3</td><td class="n">+0.09594</td><td class="n">0.99539</td><td class="n">5.51°</td></tr>
+          <tr><td class="n">−4</td><td class="n">−0.18531</td><td class="n">0.98268</td><td class="n">−10.68°</td></tr>
+          <tr><td class="n">−5</td><td class="n">−0.46656</td><td class="n">0.88449</td><td class="n">−27.81°</td></tr>
+          <tr><td class="n">+1</td><td class="n">+1.22094</td><td class="n">0.70050 i</td><td>evanescent</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note warn" style="margin-top:8px">\(m=-6\) (\(k_x=-0.748\)) also propagates but is cut off at \(N=11\). \(N\) must include every propagating order; the production runs use \(N=41\).</p>
+    </div>
+    <div>
+      <h3>④–⑥ Fourier coefficients and eigenvalues of the SiGe layer</h3>
+      <pre>eps_hat[0]  = 0.987929 + 0.012279i  (= area-weighted mean)
+eps_hat[±1] = 0.002120 - 0.007117i
+eps_hat[±2] = 0.008849 - 0.000580i
+eps_hat[±3] = -0.001888 + 0.001528i
+
+q (by Re)    = 0.98823+0.00515i, 0.97808+0.00709i,
+               ..., 0.32434+0.01899i, 0.00867+0.70915i, ...
+effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
+      <p class="fine">The mode that corresponds to \(m=0\) matches the effective-medium estimate. The cell is symmetric, so \(\hat\varepsilon_h=\hat\varepsilon_{-h}\).</p>
+      <h3>⑦–⑧ Results and sensitivities</h3>
+      <div class="tablewrap"><table style="min-width:0">
+        <thead><tr><th>m</th><th>\(r_m\)</th><th>\(R_m\)</th><th>\(\frac{1}{R}\frac{\partial R}{\partial d_{IS}}\)</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0</td><td class="n">+0.02923−0.02535i</td><td class="n">1.497e-3</td><td class="n">+9.9 %/nm</td></tr>
+          <tr><td class="n">−1</td><td class="n">+0.00180+0.00619i</td><td class="n">9.14e-5</td><td class="n">+13.1 %/nm</td></tr>
+          <tr><td class="n">−2</td><td class="n">−0.00735−0.00181i</td><td class="n">1.549e-4</td><td class="n">−0.4 %/nm</td></tr>
+          <tr><td class="n">−3</td><td class="n">+0.00055+0.00012i</td><td class="n">9.27e-7</td><td class="n">−30.9 %/nm</td></tr>
+          <tr><td class="n">−5</td><td class="n">−0.00313+0.00082i</td><td class="n">2.71e-5</td><td class="n">−5.5 %/nm</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="s6">
+  <h2><span class="num">06</span>Validation (<code>ex1_validation.py</code>)</h2>
+  <figure>
+    <img src="figures/ex1_structure_convergence.png" alt="Two periods of the GAA cross-section and convergence versus number of harmonics">
+    <figcaption>Left: the cross-section used in the calculation (2 × CPP). Right: relative error versus number of harmonics \(N\).</figcaption>
+  </figure>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Absorbing uniform film (\(n=2+0.5i\)) vs analytic Airy</td><td>TE 0.186453 / TM 0.109456: reference solver, <code>rcwa.Solver</code> and analytic result agree to 6 digits</td></tr>
+      <tr><td>Energy conservation, lossless grating</td><td>\(R+T\) = 1.0000000000 (250, 600, 13.5 nm, TE/TM)</td></tr>
+      <tr><td>GAA, TE: reference vs <code>rcwa.Solver</code></td><td>5 digits at 300 and 600 nm; SXR per-order relative difference 2e-5</td></tr>
+      <tr><td>GAA, TM</td><td>The package uses Laurent's rule and converges slowly (300 nm: 0.0686 → 0.0757 → 0.0797 for \(N\)=41/81/161); reference (Li) 0.0840</td></tr>
+      <tr><td>Convergence (reference solver)</td><td>OCD TE below 1e-6 at \(N\)=41; TM at 250 nm ~5e-4 at \(N\)=61; SXR 5e-5 at \(N\)=41</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="card" id="s7">
+  <h2><span class="num">07</span>Results</h2>
+  <h3>7.1 OCD spectra and sensitivities (<code>ex2_ocd_spectra.py</code>)</h3>
+  <figure>
+    <img src="figures/ex2_ocd_spectra.png" alt="s and p reflectance spectra at 65 degrees and derivative spectra for each parameter">
+    <figcaption>Left: \(R_s, R_p\) of the nominal structure. Middle and right: change in reflectance per nm of each parameter.</figcaption>
+  </figure>
+  <ul>
+    <li>Sensitivity concentrates near the Si E1 and E2 critical points (~370 nm, ~280 nm).</li>
+    <li>\(d_{IS}\) has a distinctive peak near 380 nm in TM, but its noise-normalised RMS sensitivity (25 /nm) is smaller than that of \(W_{sp}\) (114) and \(T_{Si}\) (69).</li>
+  </ul>
+  <h3>7.2 SXR diffraction orders and sensitivities (<code>ex3_sxr_orders.py</code>)</h3>
+  <figure>
+    <img src="figures/ex3_sxr_orders.png" alt="Diffraction efficiency map versus angle and order, relative d_IS sensitivity map, order spectrum at 80 degrees">
+    <figcaption>Left: s-polarised diffraction efficiency. Middle: relative change per nm of \(d_{IS}\). Right: order spectrum at 80° for \(d_{IS}\) = 4, 5, 6 nm.</figcaption>
+  </figure>
+  <ul>
+    <li>The high orders (\(m=-5,-6\)) have relative sensitivities of tens of %/nm. The \(d_{IS}\) RMS sensitivity is 122 /nm, about 5× that of OCD.</li>
+    <li>Sensitivity to \(D_{rec}\) is low (5.3 /nm). The cause is not penetration depth (the Si attenuation length is 588 nm) but the <b>small Si–air contrast</b> (\(\delta_{Si}\approx10^{-3}\)). Absorption in the SiGe above (91 nm attenuation length) adds to it.</li>
+  </ul>
+  <h3>7.3 Fisher information: OCD vs SXR vs hybrid (<code>ex4_fisher_ocd_vs_sxr.py</code>)</h3>
+  <figure>
+    <img src="figures/ex4_fisher.png" alt="Bar chart of 1-sigma bounds per parameter and OCD and SXR correlation matrices">
+    <figcaption>Left: 1σ Cramér–Rao bounds (log scale). Middle and right: parameter correlation matrices.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="tablewrap"><table style="min-width:0">
+      <thead><tr><th>1σ bound (pm)</th><th>OCD</th><th>SXR</th><th>Hybrid</th></tr></thead>
+      <tbody>
+        <tr><td>\(L_g\)</td><td class="n">4.3</td><td class="n">0.5</td><td class="n">0.5</td></tr>
+        <tr><td>\(W_{sp}\)</td><td class="n">2.0</td><td class="n">0.1</td><td class="n">0.1</td></tr>
+        <tr><td><b>\(d_{IS}\)</b></td><td class="n"><b>4.4</b></td><td class="n"><b>0.6</b></td><td class="n"><b>0.6</b></td></tr>
+        <tr><td>\(T_{Si}\)</td><td class="n">9.6</td><td class="n">0.5</td><td class="n">0.5</td></tr>
+        <tr><td>\(T_{SiGe}\)</td><td class="n">15.6</td><td class="n">0.6</td><td class="n">0.6</td></tr>
+        <tr><td>\(H_g\)</td><td class="n">30.4</td><td class="n">0.7</td><td class="n">0.7</td></tr>
+        <tr><td>\(D_{rec}\)</td><td class="n">26.8</td><td class="n">14.3</td><td class="n"><b>3.3</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap"><table style="min-width:0">
+      <thead><tr><th>Correlation with \(d_{IS}\)</th><th>OCD</th><th>SXR</th></tr></thead>
+      <tbody>
+        <tr><td>\(D_{rec}\)</td><td class="n"><b>+0.71</b></td><td class="n">+0.05</td></tr>
+        <tr><td>\(H_g\)</td><td class="n">−0.33</td><td class="n">+0.16</td></tr>
+        <tr><td>\(L_g\)</td><td class="n">−0.19</td><td class="n">+0.24</td></tr>
+        <tr><td>\(T_{Si}\)</td><td class="n">−0.04</td><td class="n">−0.25</td></tr>
+      </tbody>
+    </table>
+    <p class="fine" style="margin-top:8px">With feed-forward (\(L_g, W_{sp}, H_g\) fixed) the OCD \(d_{IS}\) bound becomes 4.0 pm and the condition number of the Fisher matrix improves from 7.0e3 to 1.2e3.</p></div>
+  </div>
+  <p class="note warn"><b>About the absolute values:</b> the pm numbers are the theoretical best case for a perfect model with measurement noise only. Real precision is much worse because of optical-constant uncertainty, shape approximations (taper, rounded corners), structure along y, tool systematics, and the SXR photon-count assumption. What matters are the <b>ratios and correlation structure</b> between the two techniques.</p>
+</section>
+
+<section class="card" id="s8">
+  <h2><span class="num">08</span>Review: is the GAA simulation free of errors? (<code>review_checks.py</code>)</h2>
+  <p>19 checks independent of the examples were written, and all pass. The output is in <code>figures/review_output.txt</code>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Check</th><th>What it verifies</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>R1 Geometry</td><td>Segment widths sum to CPP, segments contiguous, stack height 95 nm, SiGe width = \(L_g+2W_{sp}-2d_{IS}\) = 18 nm</td><td class="pass">Pass</td></tr>
+      <tr><td>R2 Materials</td><td>Database range (207–827 nm) covers 220–800 nm, no extrapolation, SXR SiO₂ matches the literature value (0.978+0.0108i)</td><td class="pass">Pass</td></tr>
+      <tr><td>R3 TM path</td><td>The reference solver switched to Laurent matches <code>rcwa.Solver</code> (0.068574 vs 0.068605); Li and Laurent converge to the same value up to \(N\)=401</td><td class="pass">Pass</td></tr>
+      <tr><td>R4 Symmetry</td><td>Normal incidence on a symmetric cell gives \(R_m=R_{-m}\) (difference ≤ 3e-16)</td><td class="pass">Pass</td></tr>
+      <tr><td>R5 Layer splitting</td><td>Splitting layers 0.3/0.7 leaves \(r_m\) unchanged (2.6e-16)</td><td class="pass">Pass</td></tr>
+      <tr><td>R6 Translation</td><td>Shifting the cell 7.3 nm in x leaves \(R_m\) unchanged (≤ 3.5e-13)</td><td class="pass">Pass</td></tr>
+      <tr><td>R7 Mirror image</td><td>An asymmetric cell and its mirror image give \(R_m=R_{-m}\) (≤ 1.1e-14)</td><td class="pass">Pass</td></tr>
+      <tr><td>R8 Difference step</td><td>Jacobians for \(h\) = 0.05 and 0.1 nm differ by at most 1.8 %</td><td class="pass">Pass</td></tr>
+      <tr><td>R9 Physical bounds</td><td>All reflectances lie between 0 and 1 (total SXR reflectance ≤ 0.561)</td><td class="pass">Pass</td></tr>
+      <tr><td>R10 Long-wavelength limit</td><td>At 5 and 20 µm, RCWA = uniaxial effective-medium film (TE \(\varepsilon_y=\langle\varepsilon\rangle\), TM \(\varepsilon_x=1/\langle1/\varepsilon\rangle,\ \varepsilon_z=\langle\varepsilon\rangle\)); the TM difference shrinks from 1.4e-3 to 9e-5, proportional to \((\Lambda/\lambda)^2\)</td><td class="pass">Pass</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Errors found and fixed during the review</h3>
+  <ol>
+    <li><b>SXR optical constants:</b> the initial approximate table overestimated \(\delta\) of Ge by about 40 % and was off by a few % for SiN. They are now computed from Henke \(f_1, f_2\). Numbers changed slightly (SXR \(d_{IS}\) sensitivity 127 → 122 /nm); the conclusions did not.</li>
+    <li><b>Eigenvalue branch selection:</b> a round-off \(-10^{-17}i\) on a lossless propagating mode could flip it into a backward wave. The branch is now chosen with a relative tolerance; recomputing all examples confirmed the earlier results were unaffected.</li>
+    <li><b>Interpretation error:</b> the explanation "SXR is weak on \(D_{rec}\) because its penetration depth is short" was wrong (Si attenuation length 588 nm). It now names the real cause, the Si–air contrast.</li>
+  </ol>
+</section>
+
+<section class="card" id="s9">
+  <h2><span class="num">09</span>Issues found and fixed in the repository package</h2>
+  <ol>
+    <li><b>1D grating \(K_x\) normalisation bug</b> (<code>rcwa/harmonics.py</code>): the 2D path divides the reciprocal lattice vector by \(k_0\), but the 1D path did not, so the diffraction orders of every 1D calculation with \(\lambda\ne2\pi\) were wrong (e.g. λ = 400 nm, Λ = 48 nm gave 15 propagating orders instead of 1). After the fix all 199 tests pass, and the regression test <code>test_1d_grating_equation.py</code>, which fails on the old code, was added.</li>
+    <li><b>Loss sign convention:</b> stacks with a periodic layer assume \(n-ik\), purely homogeneous stacks \(n+ik\). The package is unchanged; the comparison bridge passes \(\varepsilon^*\) for every layer and the substrate.</li>
+    <li><b>TM convergence:</b> the package also uses Laurent's rule for TM, which converges slowly for high-contrast gratings. Optical TM results use the reference solver (Li's rule).</li>
+    <li><b>Rayleigh anomaly:</b> after the fix, the existing example <code>grating_sweep.py</code> (λ = 0.5, Λ = 2, normal incidence) puts orders ±4 exactly at grazing (\(k_z=0\)), where the S-matrix is singular. Its wavelength was moved to 0.51.</li>
+  </ol>
+</section>
+
+<section class="card" id="s10">
+  <h2><span class="num">10</span>Limitations and next steps</h2>
+  <ul>
+    <li><b>2D-periodic model:</b> a (CPP × stack pitch) cell built with the package's 2D <code>Crystal</code> can include the sheet width, STI and sub-fin. The cost grows as \((N_xN_y)^3\).</li>
+    <li><b>Nuisance parameters:</b> floating the Ge content, optical-constant scale factors and sidewall taper as well will increase the OCD correlations. Multi-wavelength SXR near the Si L edge (12.4 nm) increases elemental contrast.</li>
+    <li><b>Other process steps:</b> changing only <code>gaa_geometry.build_slabs</code> covers the states after channel release (SiGe → air) and after HKMG (HfO₂/TiN between sheets).</li>
+    <li><b>Inverse problem:</b> the Jacobian and <code>rcwa1d.solve</code> are enough to build a Gauss–Newton / Levenberg–Marquardt fit.</li>
+  </ul>
+</section>
+
+<section class="card" id="s11">
+  <h2><span class="num">11</span>Files and how to run</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><code>materials.py</code></td><td>Optical constants (database, Henke \(f_1, f_2\))</td></tr>
+      <tr><td><code>gaa_geometry.py</code></td><td>GAA cross-section → per-layer segment lists, cross-section plot</td></tr>
+      <tr><td><code>rcwa1d.py</code></td><td>Reference RCWA implementing §4 (TE/TM, Li or Laurent)</td></tr>
+      <tr><td><code>gaa_sim.py</code></td><td>Glue between structure, materials and solvers; <code>rcwa.Solver</code> bridge; Jacobian; Fisher</td></tr>
+      <tr><td><code>ex0</code>–<code>ex4</code>, <code>review_checks.py</code></td><td>The calculations of §5–§8</td></tr>
+      <tr><td><code>figures/</code></td><td>Figures, output text, Jacobians (npz)</td></tr>
+    </tbody>
+  </table></div>
+  <pre>export PYTHONPATH=$(git rev-parse --show-toplevel)
+cd rcwa/examples/gaa
+python ex0_worked_steps.py && python ex1_validation.py && python ex2_ocd_spectra.py \
+  && python ex3_sxr_orders.py && python ex4_fisher_ocd_vs_sxr.py && python review_checks.py</pre>
+  <p class="fine">Requirements: numpy, scipy, matplotlib, pandas, autograd, progressbar, pyyaml. ex2 takes about a minute; the others take a few seconds each. Equations are rendered with KaTeX (CDN); offline, the raw TeX is shown.</p>
+</section>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
+  }
+});
+</script>
+</body>
+</html>

@@ -103,7 +103,9 @@ def _k_matrix_1D(source: Source, crystal: Crystal,
     matrixSize = np.prod(n_harmonics)
     matrixShape = (matrixSize, matrixSize)
     KMatrix = complexZeros(matrixShape)
-    T1 = crystal.reciprocal_lattice_vectors[0]
+    # Normalize by k0 like the 2D case: Kx is in units of k0, so the grating
+    # vector must be too (kx_m = sin(theta) - m * lambda / period).
+    T1 = crystal.reciprocal_lattice_vectors[0] / source.k0
 
     if component == 'x':
         (incidentWaveVectorxy, T1xy) = x_components(source.k_incident, T1)

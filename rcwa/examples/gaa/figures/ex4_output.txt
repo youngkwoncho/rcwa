@@ -1,0 +1,30 @@
+
+=== Scenario A: all 7 float ===
+parameter                                  OCD         SXRHybrid OCD + SXR
+gate CD  L_g                             4.3 pm       0.5 pm       0.5 pm
+outer spacer  W_sp                       2.0 pm       0.1 pm       0.1 pm
+inner spacer depth  d_IS                 4.4 pm       0.6 pm       0.6 pm
+Si sheet  T_Si                           9.6 pm       0.5 pm       0.5 pm
+SiGe layer  T_SiGe                      15.6 pm       0.6 pm       0.6 pm
+gate height  H_g                        30.4 pm       0.7 pm       0.7 pm
+S/D recess into sub-fin  D_rec          26.8 pm      14.3 pm       3.3 pm
+condition number of F                  7.0e+03     3.1e+04     1.7e+03
+
+=== Scenario B: Lg, Wsp, Hg fed forward ===
+parameter                                  OCD         SXRHybrid OCD + SXR
+inner spacer depth  d_IS                 4.0 pm       0.6 pm       0.6 pm
+Si sheet  T_Si                           8.3 pm       0.5 pm       0.5 pm
+SiGe layer  T_SiGe                      10.0 pm       0.6 pm       0.5 pm
+S/D recess into sub-fin  D_rec          21.1 pm      14.2 pm       3.2 pm
+condition number of F                  1.2e+03     7.8e+03     4.2e+02
+
+Correlation of d_IS with other parameters (scenario A):
+                                           OCD         SXRHybrid OCD + SXR
+gate CD  L_g                            -0.192       0.242       0.231
+outer spacer  W_sp                       0.055       0.154       0.153
+Si sheet  T_Si                          -0.043      -0.249      -0.248
+SiGe layer  T_SiGe                      -0.065       0.145       0.152
+gate height  H_g                        -0.327       0.155       0.149
+S/D recess into sub-fin  D_rec           0.709       0.051       0.107
+
+saved figures/ex4_fisher.png

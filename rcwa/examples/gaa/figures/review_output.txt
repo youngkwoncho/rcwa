@@ -1,0 +1,21 @@
+[PASS] R1 geometry: cells cover CPP=True, contiguous=True, stack height 95.0 nm (expected 95.0), SiGe width 18.0 nm, inner spacers 2 x 5.0 nm
+[PASS] R2a optical data range: Si 207-827 nm, Ge 207-827 nm cover 220-800 nm (Si3N4 is a Sellmeier formula, valid everywhere)
+[PASS] R2b no extrapolation at the band edges: 220 nm and 800 nm evaluated without warnings
+[PASS] R2c SXR constants (Henke f1/f2): SiO2 computed 0.97803+0.01077i vs commonly quoted 0.97800+0.01080i; Si 0.99900+0.00183i (Mo/Si mirror literature: ~0.999+0.0018i)
+[PASS] R3a TM Laurent: reference vs rcwa.Solver: R0 = 0.068574 vs 0.068605 (N = 41; library profile sampled at 20000 points)
+[PASS] R3b TM Li vs Laurent converge together: N=41: Li 0.08395 Laurent 0.06857 | N=101: Li 0.08397 Laurent 0.07741 | N=201: Li 0.08397 Laurent 0.08070 | N=401: Li 0.08398 Laurent 0.08225
+[PASS] R4 mirror symmetry (lambda 13.5 nm with 13.5 nm constants, normal incidence): max |R_m - R_-m| = 3.2e-17
+[PASS] R4 mirror symmetry (lambda 30.0 nm with 13.5 nm constants, normal incidence): max |R_m - R_-m| = 2.8e-16
+[PASS] R5 layer splitting: max |r - r_split| = 2.6e-16
+[PASS] R6 x-translation invariance (13.5 nm TE): max |R - R_shifted| = 7.2e-17
+[PASS] R6 x-translation invariance (400.0 nm TM): max |R - R_shifted| = 3.5e-13
+[PASS] R7 mirrored asymmetric cell, normal incidence (13.5 nm): max |R_m(cell) - R_-m(mirror)| = 6.4e-17
+[PASS] R7 mirrored asymmetric cell, normal incidence (450.0 nm): max |R_m(cell) - R_-m(mirror)| = 1.1e-14
+[PASS] R8 finite-difference step size: max relative change h=0.1 vs 0.05: 1.79e-02; h=0.2 vs 0.05: 8.34e-02
+[PASS] R9 physical bounds: OCD R in [0.031, 0.791], SXR R_m in [6.9e-08, 0.560], SXR total R <= 0.561
+[PASS] R10 effective-medium limit (lambda 5 um, TE): RCWA 0.591057 vs uniaxial EMA 0.591057
+[PASS] R10 effective-medium limit (lambda 5 um, TM): RCWA 0.050516 vs uniaxial EMA 0.051927
+[PASS] R10 effective-medium limit (lambda 20 um, TE): RCWA 0.600850 vs uniaxial EMA 0.600850
+[PASS] R10 effective-medium limit (lambda 20 um, TM): RCWA 0.042698 vs uniaxial EMA 0.042789
+
+19 / 19 checks passed

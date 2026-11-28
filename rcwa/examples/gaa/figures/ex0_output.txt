@@ -1,0 +1,84 @@
+STEP 1  geometry -> layers (top to bottom)
+   gate               t =  40.0 nm : [  0.0, 10.0) air, [ 10.0, 16.0) SiN, [ 16.0, 32.0) poly, [ 32.0, 38.0) SiN, [ 38.0, 48.0) air
+   Si sheet 1         t =   5.0 nm : [  0.0, 10.0) air, [ 10.0, 38.0) Si, [ 38.0, 48.0) air
+   SiGe 1             t =  10.0 nm : [  0.0, 10.0) air, [ 10.0, 15.0) SiN, [ 15.0, 33.0) SiGe, [ 33.0, 38.0) SiN, [ 38.0, 48.0) air
+   Si sheet 2         t =   5.0 nm : [  0.0, 10.0) air, [ 10.0, 38.0) Si, [ 38.0, 48.0) air
+   SiGe 2             t =  10.0 nm : [  0.0, 10.0) air, [ 10.0, 15.0) SiN, [ 15.0, 33.0) SiGe, [ 33.0, 38.0) SiN, [ 38.0, 48.0) air
+   Si sheet 3         t =   5.0 nm : [  0.0, 10.0) air, [ 10.0, 38.0) Si, [ 38.0, 48.0) air
+   SiGe 3             t =  10.0 nm : [  0.0, 10.0) air, [ 10.0, 15.0) SiN, [ 15.0, 33.0) SiGe, [ 33.0, 38.0) SiN, [ 38.0, 48.0) air
+   sub-fin (recess)   t =  10.0 nm : [  0.0, 10.0) air, [ 10.0, 38.0) Si, [ 38.0, 48.0) air
+
+STEP 2  permittivities at 13.5 nm  (eps = n^2,  n = 1 - delta + i beta)
+   air   n = 1.00000 + 0.00000i   eps = 1.00000 + 0.00000i
+   Si    n = 0.99900 + 0.00183i   eps = 0.99800 + 0.00365i
+   SiGe  n = 0.99758 + 0.01175i   eps = 0.99502 + 0.02344i
+   SiN   n = 0.97524 + 0.00859i   eps = 0.95102 + 0.01675i
+   poly  n = 0.99900 + 0.00183i   eps = 0.99800 + 0.00365i
+
+STEP 3  in-plane wave vectors  kx_m = sin(theta) + m lambda/Lambda
+   lambda/Lambda = 0.28125,  sin(theta) = 0.93969
+   m = -5: kx = -0.46656  kz(air) = 0.88449+0.00000i  propagating -27.81 deg
+   m = -4: kx = -0.18531  kz(air) = 0.98268+0.00000i  propagating -10.68 deg
+   m = -3: kx = +0.09594  kz(air) = 0.99539+0.00000i  propagating   5.51 deg
+   m = -2: kx = +0.37719  kz(air) = 0.92613+0.00000i  propagating  22.16 deg
+   m = -1: kx = +0.65844  kz(air) = 0.75263+0.00000i  propagating  41.18 deg
+   m = +0: kx = +0.93969  kz(air) = 0.34202+0.00000i  propagating  70.00 deg
+   m = +1: kx = +1.22094  kz(air) = 0.00000+0.70050i  evanescent  
+   m = +2: kx = +1.50219  kz(air) = 0.00000+1.12097i  evanescent  
+   m = +3: kx = +1.78344  kz(air) = 0.00000+1.47671i  evanescent  
+   m = +4: kx = +2.06469  kz(air) = 0.00000+1.80637i  evanescent  
+   m = +5: kx = +2.34594  kz(air) = 0.00000+2.12213i  evanescent  
+
+STEP 4  Fourier coefficients of eps(x) in the SiGe / inner-spacer layer
+   eps_hat[-4] = -0.006877 +0.000622i
+   eps_hat[-3] = -0.001888 +0.001528i
+   eps_hat[-2] = +0.008849 -0.000580i
+   eps_hat[-1] = +0.002120 -0.007117i
+   eps_hat[+0] = +0.987929 +0.012279i
+   eps_hat[+1] = +0.002120 -0.007117i
+   eps_hat[+2] = +0.008849 -0.000580i
+   eps_hat[+3] = -0.001888 +0.001528i
+   eps_hat[+4] = -0.006877 +0.000622i
+   check: eps_hat[0] = area-weighted mean = 0.987929+0.012279j
+
+STEP 5  Toeplitz (convolution) matrix  E[m,p] = eps_hat[m-p]  (centre 5 x 5 block)
+[[ 0.9879+0.0123j  0.0021-0.0071j  0.0088-0.0006j -0.0019+0.0015j -0.0069+0.0006j]
+ [ 0.0021-0.0071j  0.9879+0.0123j  0.0021-0.0071j  0.0088-0.0006j -0.0019+0.0015j]
+ [ 0.0088-0.0006j  0.0021-0.0071j  0.9879+0.0123j  0.0021-0.0071j  0.0088-0.0006j]
+ [-0.0019+0.0015j  0.0088-0.0006j  0.0021-0.0071j  0.9879+0.0123j  0.0021-0.0071j]
+ [-0.0069+0.0006j -0.0019+0.0015j  0.0088-0.0006j  0.0021-0.0071j  0.9879+0.0123j]]
+
+STEP 6  layer eigen-problem (TE):  Omega^2 = E - Kx^2,  q = sqrt(eig), Im q > 0
+   q (sorted by Re q):
+      +0.98823 +0.00515i
+      +0.97808 +0.00709i
+      +0.91937 +0.00668i
+      +0.87775 +0.00716i
+      +0.74444 +0.00831i
+      +0.32434 +0.01899i
+      +0.00867 +0.70915i
+      +0.00546 +1.12638i
+      +0.00415 +1.48081i
+      +0.00340 +1.80972i
+      +0.00290 +2.12498i
+   compare effective-medium estimate for the m = 0 mode:  sqrt(eps_hat[0] - kx_0^2) = (0.32444+0.01892j)
+
+STEP 7  S-matrix cascade  S = S_int(air|L1) * P1 * S_int(L1|L2) * P2 * ... * S_int(L_last|Si)
+   reflected amplitudes r_m and efficiencies R_m = |r_m|^2 Re(kz_m)/Re(kz_0):
+      m = -5: r = -0.00313+0.00082i   R = 2.7146e-05
+      m = -4: r = +0.00193+0.00103i   R = 1.3701e-05
+      m = -3: r = +0.00055+0.00012i   R = 9.2681e-07
+      m = -2: r = -0.00735-0.00181i   R = 1.5494e-04
+      m = -1: r = +0.00180+0.00619i   R = 9.1411e-05
+      m = +0: r = +0.02923-0.02535i   R = 1.4968e-03
+   total reflected R = 0.00178
+   note: with N = 11 the order m = -6 (kx = -0.748, propagating) lies outside the truncation;
+   N must always include every propagating order (ex1-ex4 use N = 41).
+
+STEP 8  sensitivity by central difference  dR_m/d(d_IS) = [R(d_IS+h) - R(d_IS-h)] / 2h, h = 0.1 nm
+      m = -5: dR/dd_IS = -1.507e-06 /nm   relative   -5.5 %/nm
+      m = -4: dR/dd_IS = -3.211e-08 /nm   relative   -0.2 %/nm
+      m = -3: dR/dd_IS = -2.864e-07 /nm   relative  -30.9 %/nm
+      m = -2: dR/dd_IS = -6.910e-07 /nm   relative   -0.4 %/nm
+      m = -1: dR/dd_IS = +1.201e-05 /nm   relative  +13.1 %/nm
+      m = +0: dR/dd_IS = +1.487e-04 /nm   relative   +9.9 %/nm

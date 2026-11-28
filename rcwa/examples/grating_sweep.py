@@ -7,7 +7,9 @@ def solve_system():
     reflection_layer = Layer(er=1.0, ur=1.0)
     transmission_layer = Layer(er=9.0, ur=1.0)
 
-    wavelength = 0.5
+    # 0.5 with period 2 puts order m = 4 exactly at grazing (Rayleigh anomaly, kz = 0),
+    # where the S-matrix formulation is singular; stay slightly off it.
+    wavelength = 0.51
     source = Source(wavelength=wavelength)
 
     N_harmonics = 11

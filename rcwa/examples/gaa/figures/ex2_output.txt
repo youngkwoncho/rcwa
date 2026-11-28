@@ -1,0 +1,10 @@
+Jacobian: 292 data points x 7 parameters in 64.2 s
+RMS noise-normalised sensitivity  sqrt(mean((dR/dp / sigma)^2))  per nm:
+   gate CD  L_g                        56.79
+   outer spacer  W_sp                 113.82
+   inner spacer depth  d_IS            25.05
+   Si sheet  T_Si                      69.11
+   SiGe layer  T_SiGe                  58.88
+   gate height  H_g                    18.36
+   S/D recess into sub-fin  D_rec      19.20
+saved figures/ex2_ocd_spectra.png, figures/ex2_ocd_jacobian.npz
