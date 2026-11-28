@@ -90,21 +90,21 @@ pre{margin:0;font-family:var(--f-mono);font-size:12.5px;background:var(--soft);b
   <h2><span class="num">01</span>Summary</h2>
   <div class="kpis">
     <div class="kpi"><b>5 + 1</b><span>example scripts (ex0–ex4) + review script</span></div>
-    <div class="kpi"><b>19 / 19</b><span>independent review checks passed</span></div>
+    <div class="kpi"><b>21 / 21</b><span>independent review checks passed</span></div>
     <div class="kpi"><b>0.71 → 0.05</b><span>d<sub>IS</sub>–D<sub>rec</sub> correlation: OCD → SXR</span></div>
     <div class="kpi"><b>26.8 → 3.3 pm</b><span>D<sub>rec</sub> 1σ bound: OCD → OCD+SXR</span></div>
   </div>
   <ul>
     <li><b>What:</b> the cross-section at the GAA process step where the SiGe lateral recess (= inner-spacer depth \(d_{IS}\)) is measured.</li>
     <li><b>How:</b> the channel-direction cross-section is split into a lamellar grating (each layer piecewise constant in x) and solved with RCWA (Fourier modal method) and S-matrices. TM uses Li's inverse rule.</li>
-    <li><b>Trust:</b> the reference solver is checked against the analytic Airy result, energy conservation, the long-wavelength effective-medium limit, symmetry / translation / layer-splitting invariance, and the repository's <code>rcwa.Solver</code>.</li>
-    <li><b>Conclusion:</b> OCD measures only the zero order, so \(d_{IS}\) is strongly correlated with the S/D recess depth \(D_{rec}\) (0.71). SXR resolves the 5 nm lateral structure through its high diffraction orders and breaks this correlation. Conversely, SXR is weak on \(D_{rec}\) because the Si–air contrast is small, and OCD covers that.</li>
+    <li><b>Trust:</b> the reference solver is checked against the analytic Airy result, energy conservation, the long-wavelength effective-medium limit, symmetry / translation / layer-splitting invariance, the repository's <code>rcwa.Solver</code>, and (for SXR) an independent single-scattering model.</li>
+    <li><b>Conclusion:</b> OCD measures only the zero order, and \(d_{IS}\) and the S/D recess depth \(D_{rec}\) change its spectra in opposite directions, so their estimates are strongly correlated (+0.71). SXR resolves the 5 nm lateral structure through its high diffraction orders and breaks this correlation. Conversely, SXR is weak on \(D_{rec}\) because the Si–air contrast is small, and OCD covers that.</li>
   </ul>
 </section>
 
 <section class="card" id="s2">
   <h2><span class="num">02</span>Target structure: GAA right after inner-spacer formation</h2>
-  <p>In the nanosheet flow, the Si/SiGe stack in the S/D regions has been cut to the bottom, only the exposed SiGe ends have been etched sideways (lateral recess), and the notches have been filled with SiN. S/D epitaxy has not been grown yet, so the S/D regions are empty cavities. At this step \(d_{IS}\) is a buried feature that cannot be seen from the top, which makes it hard to measure.</p>
+  <p>In the nanosheet flow, the Si/SiGe stack in the S/D regions has been cut to the bottom, only the exposed SiGe ends have been etched sideways (lateral recess), and the notches have been filled with SiN. S/D epitaxy has not been grown yet, so the S/D regions are empty cavities. Seen from the top (CD-SEM), the inner spacers are hidden under the Si sheets. In this state they still form part of the open cavity sidewalls, which gives optical access; after S/D epitaxy they become fully buried.</p>
   <div class="grid2">
     <div class="svgbox">
       <svg viewBox="0 0 580 480" role="img" aria-label="GAA unit-cell cross-section with dimensions">
@@ -303,8 +303,10 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
     <figcaption>Left: \(R_s, R_p\) of the nominal structure. Middle and right: change in reflectance per nm of each parameter.</figcaption>
   </figure>
   <ul>
-    <li>Sensitivity concentrates near the Si E1 and E2 critical points (~370 nm, ~280 nm).</li>
-    <li>\(d_{IS}\) has a distinctive peak near 380 nm in TM, but its noise-normalised RMS sensitivity (25 /nm) is smaller than that of \(W_{sp}\) (114) and \(T_{Si}\) (69).</li>
+    <li><b>Left:</b> Si dominates. \(R_s\) is 0.4–0.8, and \(R_p\) has a deep minimum near 260 nm, as expected for p polarisation at 65°.</li>
+    <li><b>Where the information comes from:</b> below ~370 nm Si absorbs strongly (penetration depth \(\lambda/4\pi k\) = 5.5 nm at 250 nm, 14 nm at 370 nm); above it the penetration jumps (82 nm at 400 nm, 241 nm at 450 nm). The derivative curves change character around 370–420 nm for this reason (near the Si E1 critical point).</li>
+    <li><b>Why buried parameters are still visible in the UV:</b> 38 % of the \(d_{IS}\) information and 73 % of the \(D_{rec}\) information come from below 350 nm. The S/D cavities are open 20 nm-wide air slots reaching the sub-fin; in p (TM) polarisation the field across such a low-index slot is enhanced and reaches the cavity sidewalls and bottom. Consistently, 78–99 % of every parameter's OCD information comes from p polarisation. After S/D epitaxy this access path disappears.</li>
+    <li>\(d_{IS}\) has a distinctive peak near 380 nm in TM, but its noise-normalised RMS sensitivity (25 /nm) is smaller than that of \(W_{sp}\) (114, it sets the whole footprint width at the top) and \(T_{Si}\) (69).</li>
   </ul>
   <h3>7.2 SXR diffraction orders and sensitivities (<code>ex3_sxr_orders.py</code>)</h3>
   <figure>
@@ -312,8 +314,12 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
     <figcaption>Left: s-polarised diffraction efficiency. Middle: relative change per nm of \(d_{IS}\). Right: order spectrum at 80° for \(d_{IS}\) = 4, 5, 6 nm.</figcaption>
   </figure>
   <ul>
-    <li>The high orders (\(m=-5,-6\)) have relative sensitivities of tens of %/nm. The \(d_{IS}\) RMS sensitivity is 122 /nm, about 5× that of OCD.</li>
-    <li>Sensitivity to \(D_{rec}\) is low (5.3 /nm). The cause is not penetration depth (the Si attenuation length is 588 nm) but the <b>small Si–air contrast</b> (\(\delta_{Si}\approx10^{-3}\)). Absorption in the SiGe above (91 nm attenuation length) adds to it.</li>
+    <li><b>Left:</b> the specular order grows towards grazing incidence (0.56 at 86°) as the angle approaches the SiN critical angle (about 13° from the surface). Diffracted orders are \(10^{-6}\)–\(10^{-3}\), as expected for \(\delta\sim10^{-3}\)–\(10^{-2}\). Order \(m=-7\) appears above 76°, as the grating equation predicts.</li>
+    <li><b>Middle:</b> the high orders (\(m=-5,-6\)) sample the 8–10 nm lateral period, so they respond directly to the position of the 5 nm SiN/SiGe boundaries; \(m=-6\) shows −40 to −60 %/nm at almost every angle. Deep red cells (above +60 %/nm) sit near zeros of an order's structure factor: large relative change but tiny signal, which the Fisher analysis down-weights through the photon noise.</li>
+    <li><b>Right:</b> at 80° the dip of \(m=-5\) moves by a factor of 30 between \(d_{IS}\) = 4 and 6 nm while \(m=-6\) moves the other way; the pattern of order ratios is a fingerprint of \(d_{IS}\).</li>
+    <li><b>Independent physics check (R11):</b> a single-scattering (distorted-wave Born) model, in which each layer scatters with its Fourier coefficient \(\hat\varepsilon_m\) and waves propagate through the layer-mean medium, reproduces the RCWA efficiencies within 0.8–1.3× and the sign of every large \(d_{IS}\) sensitivity (e.g. \(m=-6\) at 70°: −57 %/nm in both). The SXR signal is essentially a depth-phased sum of lateral Fourier components; only near-grazing exit orders need the full multiple-scattering solution.</li>
+    <li>The \(d_{IS}\) RMS sensitivity is 122 /nm, about 5× that of OCD (25).</li>
+    <li>Sensitivity to \(D_{rec}\) is low (5.3 /nm). The cause is not penetration depth (the Si attenuation length is 588 nm) but the <b>small Si–air contrast</b> (\(\delta_{Si}\approx10^{-3}\)), tens of times below the SiN–SiGe contrast.</li>
   </ul>
   <h3>7.3 Fisher information: OCD vs SXR vs hybrid (<code>ex4_fisher_ocd_vs_sxr.py</code>)</h3>
   <figure>
@@ -345,11 +351,35 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
     <p class="fine" style="margin-top:8px">With feed-forward (\(L_g, W_{sp}, H_g\) fixed) the OCD \(d_{IS}\) bound becomes 4.0 pm and the condition number of the Fisher matrix improves from 7.0e3 to 1.2e3.</p></div>
   </div>
   <p class="note warn"><b>About the absolute values:</b> the pm numbers are the theoretical best case for a perfect model with measurement noise only. Real precision is much worse because of optical-constant uncertainty, shape approximations (taper, rounded corners), structure along y, tool systematics, and the SXR photon-count assumption. What matters are the <b>ratios and correlation structure</b> between the two techniques.</p>
+  <h3>7.4 What the Fisher information tells you</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Quantity</th><th>Meaning</th><th>Values here</th></tr></thead>
+    <tbody>
+      <tr><td>\(\sigma_{p_j}=\sqrt{(F^{-1})_{jj}}\)</td><td>Best achievable 1σ precision of parameter \(j\) for any unbiased fit, if the model is exact and only the assumed noise is present</td><td>\(d_{IS}\): 4.4 pm (OCD), 0.6 pm (SXR)</td></tr>
+      <tr><td>\(\rho_{jk}\)</td><td>How much two estimates move together. For two parameters alone \(\rho=-\cos\angle(\mathbf J_j,\mathbf J_k)\) in the noise-weighted metric: effects in the same direction (\(\cos\gt 0\)) cancel when one goes up and the other down (\(\rho\lt 0\))</td><td>OCD \(T_{Si}\)–\(T_{SiGe}\) cosine 0.994 (hard to separate); \(d_{IS}\)–\(D_{rec}\) cosine −0.67 → \(\rho=+0.71\)</td></tr>
+      <tr><td>Inflation \(\sigma_{\text{all float}}/\sigma_{\text{others known}}\)</td><td>Price paid for fitting the other parameters at the same time</td><td>OCD 1.9–15.7× (\(T_{SiGe}\) 15.7×, \(T_{Si}\) 11.4×); SXR 1.1–2.5×</td></tr>
+      <tr><td>Condition number of \(F\)</td><td>How unstable the inverse problem is</td><td>OCD 7.0e3 → 1.2e3 with feed-forward; hybrid 1.7e3</td></tr>
+    </tbody>
+  </table></div>
+  <p>OCD does worse mainly because of <b>parameter mixing, not lower sensitivity</b>: if all other parameters were known, OCD would determine \(d_{IS}\) to 2.3 pm. Not included: model error (taper, corner rounding, optical constants), systematic tool errors, nonlinearity away from the nominal point, and layer-to-layer variation of \(d_{IS}\) (all three SiGe layers share one recess here). Separate top / middle / bottom recess depths are the natural next analysis.</p>
+  <h3>7.5 What these examples say about the GAA structure</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Parameter</th><th>OCD</th><th>SXR</th><th>Physical reason</th></tr></thead>
+    <tbody>
+      <tr><td>\(W_{sp}\) (outer spacer)</td><td>well determined</td><td>best determined (0.1 pm)</td><td>SiN has the largest \(\delta\) (0.025) at 13.5 nm</td></tr>
+      <tr><td>\(L_g\) vs \(W_{sp}\)</td><td>hard to separate (ρ = −0.83)</td><td>moderate (−0.55)</td><td>both widen the footprint; SXR distinguishes poly-Si from SiN</td></tr>
+      <tr><td>\(d_{IS}\) (inner spacer)</td><td>possible, mixed with \(D_{rec}\)</td><td>determined independently</td><td>high orders sample the 8–10 nm lateral components</td></tr>
+      <tr><td>\(T_{Si}\) vs \(T_{SiGe}\)</td><td>very hard (cosine 0.994)</td><td>hard (0.90)</td><td>low Si/SiGe contrast in both bands; in practice fed forward from HRXRD/XRR</td></tr>
+      <tr><td>\(H_g\), total height</td><td>moderate</td><td>well determined</td><td>depth phase (interference) across the angle scan</td></tr>
+      <tr><td>\(D_{rec}\) (S/D recess)</td><td>visible</td><td>weak</td><td>Si–air contrast only ~1e-3 at 13.5 nm</td></tr>
+    </tbody>
+  </table></div>
+  <p>SXR is strongest on the lateral fine structure (inner spacer, spacer), OCD on high-contrast boundaries such as Si–air: the quantitative case for hybrid metrology.</p>
 </section>
 
 <section class="card" id="s8">
   <h2><span class="num">08</span>Review: is the GAA simulation free of errors? (<code>review_checks.py</code>)</h2>
-  <p>19 checks independent of the examples were written, and all pass. The output is in <code>figures/review_output.txt</code>.</p>
+  <p>21 checks independent of the examples were written, and all pass. The output is in <code>figures/review_output.txt</code>.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Check</th><th>What it verifies</th><th>Result</th></tr></thead>
     <tbody>
@@ -363,6 +393,7 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
       <tr><td>R8 Difference step</td><td>Jacobians for \(h\) = 0.05 and 0.1 nm differ by at most 1.8 %</td><td class="pass">Pass</td></tr>
       <tr><td>R9 Physical bounds</td><td>All reflectances lie between 0 and 1 (total SXR reflectance ≤ 0.561)</td><td class="pass">Pass</td></tr>
       <tr><td>R10 Long-wavelength limit</td><td>At 5 and 20 µm, RCWA = uniaxial effective-medium film (TE \(\varepsilon_y=\langle\varepsilon\rangle\), TM \(\varepsilon_x=1/\langle1/\varepsilon\rangle,\ \varepsilon_z=\langle\varepsilon\rangle\)); the TM difference shrinks from 1.4e-3 to 9e-5, proportional to \((\Lambda/\lambda)^2\)</td><td class="pass">Pass</td></tr>
+      <tr><td>R11 SXR single-scattering</td><td>At 70° and 80° a distorted-wave Born model reproduces the RCWA order efficiencies (ratio 0.81–1.33) and the sign of every large \(d_{IS}\) sensitivity</td><td class="pass">Pass</td></tr>
     </tbody>
   </table></div>
   <h3>Errors found and fixed during the review</h3>
@@ -370,6 +401,7 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
     <li><b>SXR optical constants:</b> the initial approximate table overestimated \(\delta\) of Ge by about 40 % and was off by a few % for SiN. They are now computed from Henke \(f_1, f_2\). Numbers changed slightly (SXR \(d_{IS}\) sensitivity 127 → 122 /nm); the conclusions did not.</li>
     <li><b>Eigenvalue branch selection:</b> a round-off \(-10^{-17}i\) on a lossless propagating mode could flip it into a backward wave. The branch is now chosen with a relative tolerance; recomputing all examples confirmed the earlier results were unaffected.</li>
     <li><b>Interpretation error:</b> the explanation "SXR is weak on \(D_{rec}\) because its penetration depth is short" was wrong (Si attenuation length 588 nm). It now names the real cause, the Si–air contrast.</li>
+    <li><b>Imprecise explanations:</b> the \(d_{IS}\)–\(D_{rec}\) correlation was attributed to "both changing the effective permittivity", which does not explain its sign (the effects are opposite); and "buried, cannot be seen from the top" was too strong, since the open S/D cavities give optical access to the inner spacers in this state.</li>
   </ol>
 </section>
 

@@ -52,6 +52,25 @@ for j, n in enumerate(PARAM_NAMES):
         continue
     print(f'{PARAM_LABELS[n]:34s}' + ''.join(f'{resA[t]["corr"][k, j]:12.3f}' for t in techs))
 
+# ---- why the correlations arise: alignment of the noise-weighted Jacobian columns
+# For two parameters alone, rho = -cos(angle between their noise-weighted sensitivity vectors):
+# same-direction effects (cos > 0) can cancel when one goes up and the other goes down (rho < 0).
+print('\nNoise-weighted cosine between Jacobian columns (two-parameter correlation would be -cos):')
+for t, (J, s) in list(techs.items())[:2]:
+    Jw = J / s[:, None]
+    nrm = np.linalg.norm(Jw, axis=0)
+    C = Jw.T @ Jw / np.outer(nrm, nrm)
+    pairs = [('dIS', 'Drec'), ('Lg', 'Wsp'), ('Tsi', 'Tsg'), ('Tsi', 'Hg')]
+    print(f'  {t.split(" (")[0]:4s}: ' + '   '.join(
+        f'{a}-{b} {C[PARAM_NAMES.index(a), PARAM_NAMES.index(b)]:+.3f}' for a, b in pairs))
+
+# ---- how much the correlations cost: full bound / bound if all other parameters were known
+print('\nInflation of the 1-sigma bound by correlations (scenario A sigma / single-parameter sigma):')
+for t, (J, s) in list(techs.items())[:2]:
+    single = 1 / np.linalg.norm(J / s[:, None], axis=0)
+    full = np.array([resA[t]['sigma'][n] for n in PARAM_NAMES])
+    print(f'  {t.split(" (")[0]:4s}: ' + '  '.join(f'{n} {f / s1:4.1f}x' for n, f, s1 in zip(PARAM_NAMES, full, single)))
+
 # ---- figure
 fig, ax = plt.subplots(1, 3, figsize=(15, 4.4))
 w = 0.27

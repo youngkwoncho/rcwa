@@ -1,4 +1,4 @@
-Jacobian: 292 data points x 7 parameters in 64.2 s
+Jacobian: 292 data points x 7 parameters in 63.3 s
 RMS noise-normalised sensitivity  sqrt(mean((dR/dp / sigma)^2))  per nm:
    gate CD  L_g                        56.79
    outer spacer  W_sp                 113.82
@@ -7,4 +7,23 @@ RMS noise-normalised sensitivity  sqrt(mean((dR/dp / sigma)^2))  per nm:
    SiGe layer  T_SiGe                  58.88
    gate height  H_g                    18.36
    S/D recess into sub-fin  D_rec      19.20
+
+Si penetration depth lambda/(4 pi k):
+    250 nm:      5.5 nm
+    300 nm:      5.7 nm
+    340 nm:      9.0 nm
+    370 nm:     14.4 nm
+    400 nm:     82.4 nm
+    450 nm:    241.1 nm
+    500 nm:    565.0 nm
+    600 nm:   1742.8 nm
+    800 nm:   9729.0 nm
+Share of each parameter's Fisher information (sum over s and p) by wavelength:
+   gate CD  L_g                     median 348 nm, below 350 nm  50.4 %, from p (TM)  89.2 %
+   outer spacer  W_sp               median 336 nm, below 350 nm  59.0 %, from p (TM)  96.9 %
+   inner spacer depth  d_IS         median 364 nm, below 350 nm  38.1 %, from p (TM)  77.7 %
+   Si sheet  T_Si                   median 304 nm, below 350 nm  82.0 %, from p (TM)  94.0 %
+   SiGe layer  T_SiGe               median 300 nm, below 350 nm  84.8 %, from p (TM)  96.1 %
+   gate height  H_g                 median 300 nm, below 350 nm  86.5 %, from p (TM)  98.7 %
+   S/D recess into sub-fin  D_rec   median 316 nm, below 350 nm  72.6 %, from p (TM)  95.5 %
 saved figures/ex2_ocd_spectra.png, figures/ex2_ocd_jacobian.npz

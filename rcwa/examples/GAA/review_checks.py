@@ -14,6 +14,8 @@ numbers it compared.  Output is saved to figures/review_output.txt.
   R9  energy bookkeeping with absorption: 0 <= R_tot <= 1 for every case in ex2/ex3
   R10 long-wavelength limit: RCWA -> uniaxial effective-medium thin-film stack
       (TE: eps_y = <eps>;  TM: eps_x = 1/<1/eps>, eps_z = <eps>)  - tests the TM (Li) formula
+  R11 SXR physics cross-check: single-scattering (distorted-wave Born) model with layer-mean
+      propagation reproduces the RCWA diffraction efficiencies and the sign/size of d R_m / d d_IS
 """
 import sys
 import warnings
@@ -212,6 +214,56 @@ for lam in (5000.0, 20000.0):
         b = ema_stack_R(build_slabs(P0), P0.CPP, lam, 65.0, pol, fx, 12.0)
         check(f'R10 effective-medium limit (lambda {lam / 1000:.0f} um, {pol})', abs(a - b) < (3e-3 if lam < 1e4 else 3e-4),
               f'RCWA {a:.6f} vs uniaxial EMA {b:.6f}')
+
+# ---------------------------------------------------------------- R11
+def dwba_orders(p, theta, lam=13.5):
+    """Single-scattering estimate of R_m (m != 0), TE.  Each layer scatters with its Fourier
+    coefficient eps_hat_m; incident (m = 0) and scattered (m) waves propagate through the layers
+    with the layer-mean permittivity eps_hat_0 (no reflections, no multiple scattering):
+        r_m = i k0 / (2 kz_m) * sum_l eps_hat_m^(l) exp(i Phi_l) (exp(i Q_l t_l) - 1) / (i Q_l),
+        Q_l = k0 (q0_l + qm_l),  q_l = sqrt(eps_hat_0^(l) - kx^2),  Phi_l = phase accumulated above layer l
+    """
+    f = eps_fn(lam)
+    k0 = 2 * np.pi / lam
+    s = np.sin(np.radians(theta))
+    out = {}
+    for m in range(-8, 0):
+        kx = s + m * lam / p.CPP
+        if abs(kx) >= 1:
+            continue
+        kz0, kzm = np.sqrt(1 - s ** 2), np.sqrt(1 - kx ** 2)
+        amp, phase = 0j, 0j
+        for sl in build_slabs(p):
+            _, c = rcwa1d.fourier_coeffs(sl.segments, p.CPP, f, abs(m))
+            e_m, e_0 = c[abs(m) + m], c[abs(m)]
+            q0, qm = np.sqrt(e_0 - s ** 2 + 0j), np.sqrt(e_0 - kx ** 2 + 0j)
+            Q = k0 * (q0 + qm)
+            amp += e_m * np.exp(1j * phase) * (np.exp(1j * Q * sl.thickness) - 1) / (1j * Q)
+            phase += Q * sl.thickness
+        out[m] = (abs(1j * k0 / (2 * kzm) * amp) ** 2 * kzm / kz0, kx)
+    return out
+
+
+h = 0.1
+for th in (70.0, 80.0):
+    rc = simulate(P0, 13.5, th, 'TE', N=41)['R']
+    rcp = simulate(P0.with_(dIS=P0.dIS + h), 13.5, th, 'TE', N=41)['R']
+    rcm = simulate(P0.with_(dIS=P0.dIS - h), 13.5, th, 'TE', N=41)['R']
+    b, bp, bm = dwba_orders(P0, th), dwba_orders(P0.with_(dIS=P0.dIS + h), th), dwba_orders(P0.with_(dIS=P0.dIS - h), th)
+    ratios, signs, txt = [], [], []
+    for m, (Rb, kx) in sorted(b.items()):
+        if abs(kx) > 0.95 or rc[20 + m] < 1e-5:          # skip near-grazing exits and very weak orders
+            continue
+        ratios.append(Rb / rc[20 + m])
+        s_r = (rcp[20 + m] - rcm[20 + m]) / (2 * h) / rc[20 + m]
+        s_b = (bp[m][0] - bm[m][0]) / (2 * h) / Rb
+        if abs(s_r) > 0.10:
+            signs.append(np.sign(s_r) == np.sign(s_b))
+        txt.append(f'm={m:+d} R {rc[20 + m]:.1e}/{Rb:.1e} sens {100 * s_r:+.0f}/{100 * s_b:+.0f}%')
+    ok = all(0.5 < r < 2 for r in ratios) and all(signs)
+    check(f'R11 SXR single-scattering cross-check ({th:.0f} deg, TE)', ok,
+          f'R_m ratio DWBA/RCWA {min(ratios):.2f}-{max(ratios):.2f}, {sum(signs)}/{len(signs)} large d_IS sensitivities '
+          f'agree in sign. RCWA/DWBA: ' + '; '.join(txt))
 
 print(f'\n{sum(results)} / {len(results)} checks passed')
 sys.exit(0 if all(results) else 1)

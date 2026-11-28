@@ -17,5 +17,7 @@
 [PASS] R10 effective-medium limit (lambda 5 um, TM): RCWA 0.050516 vs uniaxial EMA 0.051927
 [PASS] R10 effective-medium limit (lambda 20 um, TE): RCWA 0.600850 vs uniaxial EMA 0.600850
 [PASS] R10 effective-medium limit (lambda 20 um, TM): RCWA 0.042698 vs uniaxial EMA 0.042789
+[PASS] R11 SXR single-scattering cross-check (70 deg, TE): R_m ratio DWBA/RCWA 0.85-0.99, 1/1 large d_IS sensitivities agree in sign. RCWA/DWBA: m=-6 R 1.2e-04/1.1e-04 sens -57/-57%; m=-5 R 2.6e-05/2.3e-05 sens -5/+0%; m=-4 R 1.2e-05/1.1e-05 sens +2/-2%; m=-2 R 1.5e-04/1.5e-04 sens +1/+0%; m=-1 R 1.0e-04/8.7e-05 sens +8/+13%
+[PASS] R11 SXR single-scattering cross-check (80 deg, TE): R_m ratio DWBA/RCWA 0.81-1.33, 4/4 large d_IS sensitivities agree in sign. RCWA/DWBA: m=-6 R 5.4e-04/4.8e-04 sens -45/-49%; m=-5 R 1.3e-05/1.7e-05 sens +201/+120%; m=-4 R 1.9e-04/1.5e-04 sens +5/+4%; m=-3 R 5.3e-05/4.4e-05 sens +20/+14%; m=-2 R 3.2e-04/2.8e-04 sens +31/+28%; m=-1 R 5.6e-04/5.3e-04 sens +7/+6%
 
-19 / 19 checks passed
+21 / 21 checks passed

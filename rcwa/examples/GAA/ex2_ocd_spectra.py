@@ -72,4 +72,18 @@ if __name__ == '__main__':
     print('RMS noise-normalised sensitivity  sqrt(mean((dR/dp / sigma)^2))  per nm:')
     for n, v in zip(PARAM_NAMES, rms):
         print(f'   {PARAM_LABELS[n]:32s} {v:8.2f}')
+    # Where does the information come from?  Compare with the optical penetration depth of Si.
+    from materials import eps_optical
+    print('\nSi penetration depth lambda/(4 pi k):')
+    for lam in (250, 300, 340, 370, 400, 450, 500, 600, 800):
+        k = np.sqrt(eps_optical('Si', lam)).imag
+        print(f'   {lam:4d} nm: {lam / (4 * np.pi * k):8.1f} nm')
+    print('Share of each parameter\'s Fisher information (sum over s and p) by wavelength:')
+    w2 = (J / sig[:, None]) ** 2
+    for j, n in enumerate(PARAM_NAMES):
+        w = w2[:K, j] + w2[K:, j]
+        c = np.cumsum(w) / w.sum()
+        tm = w2[K:, j].sum() / w2[:, j].sum()
+        print(f'   {PARAM_LABELS[n]:32s} median {WL[np.searchsorted(c, .5)]:.0f} nm, '
+              f'below 350 nm {100 * w[WL < 350].sum() / w.sum():5.1f} %, from p (TM) {100 * tm:5.1f} %')
     print('saved figures/ex2_ocd_spectra.png, figures/ex2_ocd_jacobian.npz')

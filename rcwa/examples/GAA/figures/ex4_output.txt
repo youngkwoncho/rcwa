@@ -27,4 +27,12 @@ SiGe layer  T_SiGe                      -0.065       0.145       0.152
 gate height  H_g                        -0.327       0.155       0.149
 S/D recess into sub-fin  D_rec           0.709       0.051       0.107
 
+Noise-weighted cosine between Jacobian columns (two-parameter correlation would be -cos):
+  OCD : dIS-Drec -0.672   Lg-Wsp +0.950   Tsi-Tsg +0.994   Tsi-Hg +0.985
+  SXR : dIS-Drec +0.002   Lg-Wsp +0.616   Tsi-Tsg +0.896   Tsi-Hg +0.498
+
+Inflation of the 1-sigma bound by correlations (scenario A sigma / single-parameter sigma):
+  OCD : Lg  4.2x  Wsp  3.9x  dIS  1.9x  Tsi 11.4x  Tsg 15.7x  Hg  9.6x  Drec  8.8x
+  SXR : Lg  1.3x  Wsp  1.3x  dIS  1.1x  Tsi  2.5x  Tsg  2.4x  Hg  1.2x  Drec  1.1x
+
 saved figures/ex4_fisher.png
