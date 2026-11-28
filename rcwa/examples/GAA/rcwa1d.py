@@ -1,7 +1,7 @@
 """
 Compact reference RCWA for 1D lamellar gratings (planar incidence, phi = 0).
 
-It implements, line by line, the equations written out in examples/gaa/README.md,
+It implements, line by line, the equations written out in examples/GAA/README.md,
 so the calculation can be followed and checked.  The rcwa package Solver is used
 as an independent cross-check (see ex1_validation.py).
 

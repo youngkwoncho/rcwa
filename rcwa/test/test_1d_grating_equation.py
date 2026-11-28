@@ -37,7 +37,7 @@ def test_number_of_propagating_orders(wavelength):
 
 def test_te_efficiencies_match_independent_reference():
     """Reference values from an independent lamellar-grating RCWA with exact Fourier
-    coefficients (examples/gaa/rcwa1d.py), N = 11, TE, theta = 60 deg."""
+    coefficients (examples/GAA/rcwa1d.py), N = 11, TE, theta = 60 deg."""
     source = Source(wavelength=0.5, theta=np.radians(60), phi=0, pTEM=[1, 0], layer=Layer(n=1))
     grating = RectangularGrating(period=2, thickness=0.5, n=4, n_void=1, nx=4000)
     results = Solver(LayerStack(grating, incident_layer=Layer(n=1), transmission_layer=Layer(er=9)),

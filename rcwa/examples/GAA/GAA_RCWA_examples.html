@@ -76,7 +76,7 @@ pre{margin:0;font-family:var(--f-mono);font-size:12.5px;background:var(--soft);b
 <body>
 <div class="wrap">
 <header>
-  <div class="eyebrow">rcwa / examples / gaa · method note</div>
+  <div class="eyebrow">rcwa / examples / GAA · method note</div>
   <h1>RCWA examples for a GAA nanosheet structure: what was computed, how, and how far it can be trusted</h1>
   <p class="lede">The cross-section of a GAA device right after inner-spacer formation is modelled as a 1D periodic grating, and its optical OCD (220–800 nm) and soft X-ray scatterometry (13.5 nm) signals are computed with RCWA. Fisher information is used to compare how well the two techniques determine seven structural parameters. This document covers the structure, the equations, the calculation steps, the results, and the review that checked the work for errors.</p>
   <nav class="toc" aria-label="Contents">
@@ -407,7 +407,7 @@ effective medium sqrt(eps_hat[0] - kx0^2) = 0.32444+0.01892i</pre>
     </tbody>
   </table></div>
   <pre>export PYTHONPATH=$(git rev-parse --show-toplevel)
-cd rcwa/examples/gaa
+cd rcwa/examples/GAA
 python ex0_worked_steps.py && python ex1_validation.py && python ex2_ocd_spectra.py \
   && python ex3_sxr_orders.py && python ex4_fisher_ocd_vs_sxr.py && python review_checks.py</pre>
   <p class="fine">Requirements: numpy, scipy, matplotlib, pandas, autograd, progressbar, pyyaml. ex2 takes about a minute; the others take a few seconds each. Equations are rendered with KaTeX (CDN); offline, the raw TeX is shown.</p>

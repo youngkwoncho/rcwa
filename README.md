@@ -58,7 +58,7 @@ Examples
 ============
 All examples are in the `examples/` directory in your locally installed `rcwa` package, or in `rcwa/examples/` on this repository.
 
-- [`rcwa/examples/gaa/`](rcwa/examples/gaa/README.md): gate-all-around (GAA) nanosheet cross-section, optical OCD vs soft X-ray (13.5 nm) scatterometry, with the full RCWA equations, a step-by-step worked calculation, validation, and a Fisher-information comparison.
+- [`rcwa/examples/GAA/`](rcwa/examples/GAA/README.md): gate-all-around (GAA) nanosheet cross-section, optical OCD vs soft X-ray (13.5 nm) scatterometry, with the full RCWA equations, a step-by-step worked calculation, validation, and a Fisher-information comparison.
 
 Reflection off Dispersive Materials
 ---------------------------------------

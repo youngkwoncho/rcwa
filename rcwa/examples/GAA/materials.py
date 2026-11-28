@@ -1,7 +1,7 @@
 """
 Optical constants for the GAA examples.
 
-Convention used everywhere in examples/gaa:  n = n' + i k  (k >= 0 is loss),
+Convention used everywhere in examples/GAA:  n = n' + i k  (k >= 0 is loss),
 time dependence exp(-i w t), permittivity eps = n**2.
 
 Two wavelength regimes are supported:
