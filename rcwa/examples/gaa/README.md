@@ -88,7 +88,7 @@ k_{x,m}=n_I\sin\theta+m\frac{\lambda}{\Lambda}
 The z wave number of each order in the incidence and substrate regions is
 
 ```math
-k_{z,m}^{(I)}=\sqrt{\varepsilon_I-k_{x,m}^2},\qquad \operatorname{Im}k_z\ge 0
+k_{z,m}^{(I)}=\sqrt{\varepsilon_I-k_{x,m}^2},\qquad \mathrm{Im}\,k_z\ge 0
 ```
 
 If $`k_{x,m}^2\lt \varepsilon_I`$ the order propagates (it can be measured); otherwise it is evanescent.
@@ -106,7 +106,7 @@ Inside a layer, $`\varepsilon(x)`$ equals a constant $`\varepsilon_s`$ on each i
 \hat\varepsilon_0=\sum_s\varepsilon_s\frac{x_{s,1}-x_{s,0}}{\Lambda}
 ```
 
-The convolution (Toeplitz) matrix is $`[[\varepsilon]]_{mp}=\hat\varepsilon_{m-p}`$, and $`[[1/\varepsilon]]`$ is built the same way from $`1/\varepsilon`$. The order matrix is $`K_x=\operatorname{diag}(k_{x,m})`$.
+The convolution (Toeplitz) matrix is $`[[\varepsilon]]_{mp}=\hat\varepsilon_{m-p}`$, and $`[[1/\varepsilon]]`$ is built the same way from $`1/\varepsilon`$. The order matrix is $`K_x=\mathrm{diag}\,(k_{x,m})`$.
 
 ### 3.4 Eigenmodes inside a layer
 
@@ -128,7 +128,7 @@ $`E_x`$ is normal to the vertical boundaries, so it is discontinuous while $`D_x
 \Omega_{TM}^2=[[1/\varepsilon]]^{-1}\left(I-K_x[[\varepsilon]]^{-1}K_x\right)
 ```
 
-For a homogeneous layer both reduce to $`\varepsilon-k_x^2`$. The eigen-decomposition is $`\Omega^2W=WQ^2`$, and $`q_j=\sqrt{\lambda_j}`$ takes the decaying branch ($`\operatorname{Im}q_j\gt 0`$; for lossless propagating modes $`\operatorname{Re}q_j\gt 0`$).
+For a homogeneous layer both reduce to $`\varepsilon-k_x^2`$. The eigen-decomposition is $`\Omega^2W=WQ^2`$, and $`q_j=\sqrt{\lambda_j}`$ takes the decaying branch ($`\mathrm{Im}\,q_j\gt 0`$; for lossless propagating modes $`\mathrm{Re}\,q_j\gt 0`$).
 
 The tangential-field vector in a layer is $`\psi=[\mathbf F;\mathbf G]`$, with $`\mathbf G\propto\tilde H_x`$ for TE and $`\mathbf G=E_x`$ for TM:
 
@@ -138,7 +138,7 @@ The tangential-field vector in a layer is $`\psi=[\mathbf F;\mathbf G]`$, with $
 V_{TE}=WQ,\quad V_{TM}=[[1/\varepsilon]]\,WQ
 ```
 
-In homogeneous regions (air, substrate) $`W=I`$ and $`V=\operatorname{diag}(k_z)`$ (TE) or $`\operatorname{diag}(k_z/\varepsilon)`$ (TM).
+In homogeneous regions (air, substrate) $`W=I`$ and $`V=\mathrm{diag}\,(k_z)`$ (TE) or $`\mathrm{diag}\,(k_z/\varepsilon)`$ (TM).
 
 ### 3.5 S-matrices and cascading
 
@@ -157,7 +157,7 @@ Solving for the outgoing waves $`(\mathbf a^-,\mathbf b^+)`$ in terms of the inc
 S=\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}
 ```
 
-**Propagation inside a layer** (thickness $`d`$): $`S_{11}=S_{22}=0`$, $`S_{12}=S_{21}=P=\operatorname{diag}(e^{iq_jk_0d})`$. Since $`|P|\le1`$, this is numerically stable.
+**Propagation inside a layer** (thickness $`d`$): $`S_{11}=S_{22}=0`$, $`S_{12}=S_{21}=P=\mathrm{diag}\,(e^{iq_jk_0d})`$. Since $`|P|\le1`$, this is numerically stable.
 
 **Redheffer star product** $`S^A\star S^B`$:
 
@@ -172,8 +172,8 @@ S=\begin{bmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{bmatrix}
 The incident vector is $`\boldsymbol\delta_0`$ (1 in order 0 only). The reflected amplitudes are $`\mathbf r=S_{11}\boldsymbol\delta_0`$ and the transmitted amplitudes $`\mathbf t=S_{21}\boldsymbol\delta_0`$.
 
 ```math
-R_m^{TE}=|r_m|^2\frac{\operatorname{Re}k_{z,m}^{(I)}}{\operatorname{Re}k_{z,0}^{(I)}},\qquad
-R_m^{TM}=|r_m|^2\frac{\operatorname{Re}(k_{z,m}^{(I)}/\varepsilon_I)}{\operatorname{Re}(k_{z,0}^{(I)}/\varepsilon_I)}
+R_m^{TE}=|r_m|^2\frac{\mathrm{Re}\,k_{z,m}^{(I)}}{\mathrm{Re}\,k_{z,0}^{(I)}},\qquad
+R_m^{TM}=|r_m|^2\frac{\mathrm{Re}\,(k_{z,m}^{(I)}/\varepsilon_I)}{\mathrm{Re}\,(k_{z,0}^{(I)}/\varepsilon_I)}
 ```
 
 $`T_m`$ has the same form (with the substrate $`k_z`$ and $`\varepsilon`$). Without loss, $`\sum_m(R_m+T_m)=1`$ must hold (verified in §6).
@@ -182,10 +182,10 @@ $`T_m`$ has the same form (with the substrate $`k_z`$ and $`\varepsilon`$). With
 
 For a measurement vector $`\mathbf y(\mathbf p)`$:
 - Jacobian (central differences, $`h`$ = 0.1 nm): $`J_{ij}=\partial y_i/\partial p_j\approx[y_i(\mathbf p+h\mathbf e_j)-y_i(\mathbf p-h\mathbf e_j)]/2h`$
-- Fisher information and Cramér–Rao bound for independent Gaussian noise $`\Sigma=\operatorname{diag}(\sigma_i^2)`$:
+- Fisher information and Cramér–Rao bound for independent Gaussian noise $`\Sigma=\mathrm{diag}\,(\sigma_i^2)`$:
 
 ```math
-F=J^{\mathsf T}\Sigma^{-1}J,\qquad \operatorname{Cov}(\hat{\mathbf p})\succeq F^{-1},\qquad
+F=J^{\mathsf T}\Sigma^{-1}J,\qquad \mathrm{Cov}\,(\hat{\mathbf p})\succeq F^{-1},\qquad
 \sigma_{p_j}=\sqrt{(F^{-1})_{jj}},\qquad \rho_{jk}=\frac{(F^{-1})_{jk}}{\sigma_{p_j}\sigma_{p_k}}
 ```
 
